@@ -29,6 +29,21 @@ export const gitConfig = {
 /** Base URL of the GitHub repository — e.g. for blob/edit/issue links. */
 export const GITHUB_REPO_URL = `https://github.com/${gitConfig.user}/${gitConfig.repo}`;
 
+/**
+ * Page with the same content as the docs root. It stays reachable, but its canonical is the
+ * root and it is left out of the sitemap, so that search engines index a single URL.
+ */
+export const DOCS_ROOT_DUPLICATE = "product/introduction";
+
+/**
+ * Absolute, canonical URL of a page: basePath + locale-prefixed `page.url`, no
+ * trailing slash so the docs root resolves to `/docs`, not `/docs/`, which redirects.
+ */
+export function getCanonicalUrl(pageUrl: string): string {
+    const path = `${BASE_PATH}${pageUrl}`.replace(/\/+$/, "");
+    return new URL(path, process.env.SITE_URL ?? "https://axelix.io").toString();
+}
+
 const getContentUrl = createGetUrl(DOCS_CONTENT_ROUTE, i18n);
 
 /**
